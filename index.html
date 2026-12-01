@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(304%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(334%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#297b14">
+<meta name="description" content="3D 捏捏球 v2 | deployed with HTMLaunch">
+<link rel="canonical" href="https://bujue3184.github.io/squishy-ball-3d/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3D 捏捏球 v2">
+<meta property="og:title" content="3D 捏捏球 v2">
+<meta property="og:description" content="3D 捏捏球 v2 | deployed with HTMLaunch">
+<meta property="og:url" content="https://bujue3184.github.io/squishy-ball-3d/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fbujue3184.github.io%2Fsquishy-ball-3d%2F?w=1200&h=630">
+<meta property="og:image:alt" content="3D 捏捏球 v2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D 捏捏球 v2">
+<meta name="twitter:description" content="3D 捏捏球 v2 | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fbujue3184.github.io%2Fsquishy-ball-3d%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="3D 捏捏球 v2">
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>3D 捏捏球 v2</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2a2440,#0e0c18);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;top:14px;left:0;right:0;text-align:center;pointer-events:none}
+.top h1{margin:0;font-size:20px;letter-spacing:2px;font-weight:600}
+.top p{margin:5px 0 0;font-size:12px;opacity:.6}
+.meter{width:170px;height:8px;margin:10px auto 0;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7ee8fa,#ffd36e,#ff5e7e);transition:width .08s}
+.meter.hot{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translateX(-2px)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+#count{position:fixed;top:16px;right:16px;font-size:12px;opacity:.75;text-align:right;line-height:1.6}
+.btns{position:fixed;top:12px;left:12px;display:flex;gap:8px}
+.btns button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer}
+.bar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.08);padding:6px;border-radius:999px;backdrop-filter:blur(10px);white-space:nowrap}
+.bar button{border:0;background:transparent;color:#fff;font-size:14px;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.2s}
+.bar button.on{background:#fff;color:#222}
+#boom{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.5);font-size:56px;font-weight:800;opacity:0;pointer-events:none;text-shadow:0 0 30px #ff5e7e;transition:transform .5s cubic-bezier(.2,2,.4,1),opacity .5s}
+#boom.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><h1>捏 捏 球</h1><p>按住捏 · 多指同时捏 · 压力满了会爆开 💥</p><div class="meter" id="meter"><i id="meterFill"></i></div></div>
+<div id="count">捏了 0 次<br>爆了 0 次</div>
+<div class="btns"><button id="snd" title="声音">🔊</button><button id="faceBtn" title="表情">😊</button><button id="boomBtn" title="直接捏爆">💥</button></div>
+<div id="boom">啵！</div>
+<div class="bar" id="bar">
+<button data-m="jelly" class="on">🍮 果冻</button>
+<button data-m="metal">🪩 金属</button>
+<button data-m="plush">🧸 毛绒</button>
+<button data-m="slime">🟢 史莱姆</button>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+let camZ = 4.6;
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(2, 3, 4); scene.add(dl);
+
+// ---------- 球体：UV 接缝转到背面，正面贴表情 ----------
+const geo = new THREE.SphereGeometry(1, 128, 96);
+geo.rotateY(-Math.PI / 2);
+const pos = geo.attributes.position;
+const N = pos.count;
+const base = new Float32Array(pos.array);
+const off = new Float32Array(N), vel = new Float32Array(N), target = new Float32Array(N);
+
+const mats = {
+  jelly: new THREE.MeshPhysicalMaterial({ color: 0xff7eb6, roughness: 0.08, transmission: 0.7, thickness: 1.2, ior: 1.35, clearcoat: 1, clearcoatRoughness: 0.05 }),
+  metal: new THREE.MeshPhysicalMaterial({ color: 0xd9dde8, metalness: 1, roughness: 0.12, clearcoat: 0.5 }),
+  plush: new THREE.MeshPhysicalMaterial({ color: 0xf2b48a, roughness: 1, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color(0xffffff) }),
+  slime: new THREE.MeshPhysicalMaterial({ color: 0x5ee86a, roughness: 0.25, transmission: 0.35, thickness: 0.8, clearcoat: 1, emissive: 0x0a3010 })
+};
+const phys = { jelly: [90, 5, 0.45], metal: [260, 14, 0.18], plush: [45, 9, 0.55], slime: [28, 2.6, 0.6] };
+const particleColor = { jelly: 0xff8fc4, metal: 0xe8ecff, plush: 0xffc49a, slime: 0x7dff8a };
+let cur = 'jelly';
+const mesh = new THREE.Mesh(geo, mats[cur]);
+scene.add(mesh);
+
+// ---------- 表情层：共享同一个几何体，跟着一起变形 ----------
+const fc = document.createElement('canvas'); fc.width = 1024; fc.height = 512;
+const fx = fc.getContext('2d');
+const faceTex = new THREE.CanvasTexture(fc);
+faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 4;
+const faceMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false }));
+faceMesh.scale.setScalar(1.004); faceMesh.renderOrder = 2;
+mesh.add(faceMesh);
+let faceOn = true, curExpr = '';
+const INK = '#2a1a2e';
+function eyeDot(x, y) {
+  fx.fillStyle = INK; fx.beginPath(); fx.ellipse(x, y, 20, 24, 0, 0, Math.PI * 2); fx.fill();
+  fx.fillStyle = '#fff'; fx.beginPath(); fx.arc(x - 7, y - 9, 7, 0, Math.PI * 2); fx.fill();
+  fx.beginPath(); fx.arc(x + 6, y + 7, 3, 0, Math.PI * 2); fx.fill();
+}
+function spiral(x, y) {
+  fx.beginPath();
+  for (let a = 0; a < Math.PI * 5; a += 0.15) { const r = a * 1.7; fx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+  fx.stroke();
+}
+function tongueMouth(x, y, r) {
+  fx.fillStyle = INK; fx.beginPath(); fx.arc(x, y, r, 0, Math.PI); fx.closePath(); fx.fill();
+  fx.save(); fx.clip();
+  fx.fillStyle = '#ff6f8e'; fx.beginPath(); fx.ellipse(x, y + r * 0.85, r * 0.6, r * 0.45, 0, 0, Math.PI * 2); fx.fill();
+  fx.restore();
+}
+function drawFace(ex) {
+  fx.clearRect(0, 0, 1024, 512);
+  if (faceOn) {
+    const cx = 512, ey = 210, L = cx - 66, R = cx + 66, my = 292;
+    fx.lineCap = 'round'; fx.lineJoin = 'round'; fx.strokeStyle = INK; fx.lineWidth = 9;
+    fx.fillStyle = ex === 'panic' ? 'rgba(160,170,255,.35)' : 'rgba(255,80,120,.42)';
+    fx.beginPath(); fx.ellipse(cx - 112, 268, 30, 15, 0, 0, Math.PI * 2); fx.fill();
+    fx.beginPath(); fx.ellipse(cx + 112, 268, 30, 15, 0, 0, Math.PI * 2); fx.fill();
+    if (ex === 'idle') {
+      eyeDot(L, ey); eyeDot(R, ey);
+      fx.beginPath(); fx.arc(cx, my - 18, 22, 0.15 * Math.PI, 0.85 * Math.PI); fx.stroke();
+    } else if (ex === 'blink') {
+      fx.beginPath(); fx.arc(L, ey - 6, 18, 0.2 * Math.PI, 0.8 * Math.PI); fx.stroke();
+      fx.beginPath(); fx.arc(R, ey - 6, 18, 0.2 * Math.PI, 0.8 * Math.PI); fx.stroke();
+      fx.beginPath(); fx.arc(cx, my - 18, 22, 0.15 * Math.PI, 0.85 * Math.PI); fx.stroke();
+    } else if (ex === 'squish') {
+      fx.beginPath(); fx.moveTo(L - 18, ey - 18); fx.lineTo(L + 16, ey); fx.lineTo(L - 18, ey + 18); fx.stroke();
+      fx.beginPath(); fx.moveTo(R + 18, ey - 18); fx.lineTo(R - 16, ey); fx.lineTo(R + 18, ey + 18); fx.stroke();
+      fx.fillStyle = INK; fx.beginPath(); fx.ellipse(cx, my, 15, 20, 0, 0, Math.PI * 2); fx.fill();
+    } else if (ex === 'panic') {
+      fx.lineWidth = 6; spiral(L, ey); spiral(R, ey); fx.lineWidth = 8;
+      fx.beginPath(); fx.moveTo(cx - 34, my);
+      for (let i = 1; i <= 6; i++) fx.lineTo(cx - 34 + i * 11.3, my + (i % 2 ? -9 : 9));
+      fx.stroke();
+      fx.fillStyle = '#8fd3ff'; fx.beginPath(); fx.moveTo(cx + 120, 150);
+      fx.quadraticCurveTo(cx + 100, 190, cx + 120, 196); fx.quadraticCurveTo(cx + 140, 190, cx + 120, 150); fx.fill();
+    } else if (ex === 'happy') {
+      fx.beginPath(); fx.arc(L, ey + 10, 20, 1.15 * Math.PI, 1.85 * Math.PI); fx.stroke();
+      fx.beginPath(); fx.arc(R, ey + 10, 20, 1.15 * Math.PI, 1.85 * Math.PI); fx.stroke();
+      tongueMouth(cx, my - 14, 32);
+    }
+  }
+  faceTex.needsUpdate = true;
+}
+function setExpr(ex) { if (ex !== curExpr) { curExpr = ex; drawFace(ex); } }
+setExpr('idle');
+
+// 地面阴影
+const sh = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.35 }));
+sh.rotation.x = -Math.PI / 2; sh.position.y = -1.35; scene.add(sh);
+
+// ---------- 爆炸粒子 ----------
+const dotC = document.createElement('canvas'); dotC.width = dotC.height = 64;
+const dctx = dotC.getContext('2d');
+const grd = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.4, 'rgba(255,255,255,.7)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+dctx.fillStyle = grd; dctx.fillRect(0, 0, 64, 64);
+const ptsGeo = new THREE.BufferGeometry();
+const ptsPos = new Float32Array(N * 3);
+ptsGeo.setAttribute('position', new THREE.BufferAttribute(ptsPos, 3));
+const ptsMat = new THREE.PointsMaterial({ size: 0.05, map: new THREE.CanvasTexture(dotC), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: particleColor[cur] });
+const points = new THREE.Points(ptsGeo, ptsMat);
+points.visible = false; points.frustumCulled = false;
+scene.add(points);
+const pVel = new Float32Array(N * 3), pHome = new Float32Array(N * 3);
+let burst = null, shake = 0, happyT = 0, meter = 0, count = 0, bursts = 0;
+
+function doBurst() {
+  if (burst) return;
+  mesh.updateMatrixWorld();
+  const m = mesh.matrixWorld, v = new THREE.Vector3(), c = mesh.position;
+  for (let i = 0; i < N; i++) {
+    const bx = base[i * 3], by = base[i * 3 + 1], bz = base[i * 3 + 2];
+    v.set(bx, by, bz).applyMatrix4(m);
+    pHome[i * 3] = v.x; pHome[i * 3 + 1] = v.y; pHome[i * 3 + 2] = v.z;
+    const r = 1 + off[i];
+    v.set(bx * r, by * r, bz * r).applyMatrix4(m);
+    ptsPos[i * 3] = v.x; ptsPos[i * 3 + 1] = v.y; ptsPos[i * 3 + 2] = v.z;
+    const dx = v.x - c.x, dy = v.y - c.y, dz = v.z - c.z, len = Math.hypot(dx, dy, dz) || 1;
+    const sp = 1.5 + Math.random() * 3.5;
+    pVel[i * 3] = dx / len * sp + (Math.random() - 0.5) * 0.8;
+    pVel[i * 3 + 1] = dy / len * sp + (Math.random() - 0.5) * 0.8 + 0.6;
+    pVel[i * 3 + 2] = dz / len * sp + (Math.random() - 0.5) * 0.8;
+  }
+  ptsGeo.attributes.position.needsUpdate = true;
+  ptsMat.color.set(particleColor[cur]);
+  burst = { t: 0, from: null };
+  mesh.visible = false; points.visible = true;
+  presses.clear(); drag = null;
+  shake = 1; meter = 0; bursts++; updateCount();
+  boomSound();
+  const b = document.getElementById('boom');
+  b.textContent = ['啵！', '砰！', '噗叽！', '爆啦！'][bursts % 4];
+  b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 700);
+  if (navigator.vibrate) navigator.vibrate([30, 30, 60]);
+}
+function updateBurst(dt) {
+  burst.t += dt;
+  const T1 = 1.0, T2 = 1.0;
+  if (burst.t < T1) {
+    const drag = Math.exp(-2.4 * dt);
+    for (let i = 0; i < N * 3; i += 3) {
+      pVel[i] *= drag; pVel[i + 1] = pVel[i + 1] * drag - 2.2 * dt; pVel[i + 2] *= drag;
+      ptsPos[i] += pVel[i] * dt; ptsPos[i + 1] += pVel[i + 1] * dt; ptsPos[i + 2] += pVel[i + 2] * dt;
+    }
+    ptsMat.size = 0.05 + 0.03 * Math.sin(burst.t * 20);
+  } else {
+    if (!burst.from) burst.from = ptsPos.slice();
+    const k0 = Math.min((burst.t - T1) / T2, 1), k = k0 < 0.5 ? 4 * k0 * k0 * k0 : 1 - Math.pow(-2 * k0 + 2, 3) / 2;
+    const f = burst.from;
+    for (let i = 0; i < N * 3; i++) ptsPos[i] = f[i] + (pHome[i] - f[i]) * k;
+    ptsMat.size = 0.045;
+    if (k0 >= 1) {
+      burst = null; points.visible = false; mesh.visible = true;
+      for (let i = 0; i < N; i++) { off[i] = -0.3; vel[i] = 0; }
+      happyT = 1.8; popSound();
+    }
+  }
+  ptsGeo.attributes.position.needsUpdate = true;
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camZ = w < h ? 5.6 : 4.6; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// ---------- 多指交互 ----------
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const presses = new Map();   // pointerId -> { p, t }
+let drag = null, rotV = { x: 0, y: 0 }, lastDrag = -10;
+const clock = new THREE.Clock();
+function localHit(e) {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  mesh.updateMatrixWorld();
+  const inv = mesh.matrixWorld.clone().invert();
+  const o = ray.ray.origin.clone().applyMatrix4(inv);
+  const d = ray.ray.direction.clone().transformDirection(inv);
+  const b = o.dot(d), c = o.lengthSq() - 1, disc = b * b - c;
+  if (disc < 0) return null;
+  return o.add(d.multiplyScalar(-b - Math.sqrt(disc))).normalize();
+}
+function updateCount() { document.getElementById('count').innerHTML = `捏了 ${count} 次<br>爆了 ${bursts} 次`; }
+canvas.addEventListener('pointerdown', e => {
+  if (burst) return;
+  canvas.setPointerCapture(e.pointerId);
+  const h = localHit(e);
+  if (h) {
+    presses.set(e.pointerId, { p: h, t: 0 });
+    count++; updateCount(); squishSound(true);
+    meter += 0.06 + 0.04 * (presses.size - 1);
+    if (navigator.vibrate) navigator.vibrate(12);
+  } else if (presses.size === 0) drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+});
+canvas.addEventListener('pointermove', e => {
+  const pr = presses.get(e.pointerId);
+  if (pr) { const h = localHit(e); if (h) pr.p.lerp(h, 0.5).normalize(); }
+  else if (drag && drag.id === e.pointerId) {
+    rotV.y = (e.clientX - drag.x) * 0.3; rotV.x = (e.clientY - drag.y) * 0.3;
+    drag.x = e.clientX; drag.y = e.clientY; lastDrag = clock.elapsedTime;
+  }
+});
+const up = e => {
+  if (presses.delete(e.pointerId)) squishSound(false);
+  if (drag && drag.id === e.pointerId) drag = null;
+};
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+document.getElementById('bar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cur = b.dataset.m; mesh.material = mats[cur];
+  document.querySelectorAll('.bar button').forEach(x => x.classList.toggle('on', x === b));
+  for (let i = 0; i < N; i++) vel[i] -= 1.2;
+});
+document.getElementById('faceBtn').onclick = e => { faceOn = !faceOn; e.target.textContent = faceOn ? '😊' : '⚪'; drawFace(curExpr); };
+document.getElementById('boomBtn').onclick = () => doBurst();
+
+// ---------- 音效 ----------
+let ac = null, muted = false;
+document.getElementById('snd').onclick = e => { muted = !muted; e.target.textContent = muted ? '🔇' : '🔊'; };
+function ctx() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; }
+function squishSound(down) {
+  if (muted) return;
+  const a = ctx(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+  const f = { jelly: 420, metal: 900, plush: 200, slime: 260 }[cur] * (1 + presses.size * 0.12);
+  o.type = cur === 'metal' ? 'triangle' : 'sine';
+  o.frequency.setValueAtTime(down ? f : f * 0.6, t);
+  o.frequency.exponentialRampToValueAtTime(down ? f * 0.45 : f * 1.6, t + 0.15);
+  g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.001, t + (cur === 'metal' ? 0.5 : 0.2));
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.5);
+}
+function boomSound() {
+  if (muted) return;
+  const a = ctx(), t = a.currentTime;
+  const buf = a.createBuffer(1, a.sampleRate * 0.6, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const n = a.createBufferSource(); n.buffer = buf;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(3000, t); lp.frequency.exponentialRampToValueAtTime(200, t + 0.5);
+  const g = a.createGain(); g.gain.value = 0.5;
+  n.connect(lp).connect(g).connect(a.destination); n.start(t);
+  const o = a.createOscillator(), og = a.createGain();
+  o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.4);
+  og.gain.setValueAtTime(0.6, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+  o.connect(og).connect(a.destination); o.start(t); o.stop(t + 0.5);
+}
+function popSound() {
+  if (muted) return;
+  const a = ctx(), t = a.currentTime;
+  [523, 659, 784].forEach((f, i) => {
+    const o = a.createOscillator(), g = a.createGain(), s = t + i * 0.07;
+    o.type = 'sine'; o.frequency.setValueAtTime(f, s);
+    g.gain.setValueAtTime(0.0001, t); g.gain.setValueAtTime(0.18, s); g.gain.exponentialRampToValueAtTime(0.001, s + 0.25);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(s + 0.3);
+  });
+}
+
+// ---------- 主循环 ----------
+const meterEl = document.getElementById('meter'), meterFill = document.getElementById('meterFill');
+let nextBlink = 2.5;
+function tick() {
+  const dt = Math.min(clock.getDelta(), 1 / 30), tt = clock.elapsedTime;
+
+  if (burst) updateBurst(dt);
+  else {
+    const [k, damp, depth] = phys[cur];
+    const arr = [...presses.values()];
+    arr.forEach(pr => { pr.t = Math.min(pr.t + dt * 3, 1); });
+    // 压力值：按住越多指，涨得越快
+    if (arr.length) meter += dt * 0.22 * Math.pow(arr.length, 1.6);
+    else meter = Math.max(0, meter - dt * 0.12);
+    if (meter >= 1) doBurst();
+
+    let dentSum = 0;
+    for (let i = 0; i < N; i++) if (off[i] < 0) dentSum -= off[i];
+    const bulge = dentSum / N * 1.6;
+    for (let i = 0; i < N; i++) {
+      const bx = base[i * 3], by = base[i * 3 + 1], bz = base[i * 3 + 2];
+      let dent = 0, edge = 0;
+      for (const pr of arr) {
+        const dot = bx * pr.p.x + by * pr.p.y + bz * pr.p.z;
+        if (dot > 0.55) {
+          const f = (dot - 0.55) / 0.45, d = -depth * (0.5 + 0.5 * pr.t) * f * f * (3 - 2 * f);
+          if (d < dent) dent = d;
+        } else if (dot > 0.3) edge += 0.08 * Math.sin((dot - 0.3) / 0.25 * Math.PI) * pr.t;
+      }
+      target[i] = bulge + dent + Math.min(edge, 0.16);
+    }
+    const steps = 2, h = dt / steps;
+    for (let s = 0; s < steps; s++)
+      for (let i = 0; i < N; i++) { vel[i] += (k * (target[i] - off[i]) - damp * vel[i]) * h; off[i] += vel[i] * h; }
+
+    for (let i = 0; i < N; i++) {
+      const by = base[i * 3 + 1];
+      const r = 1 + off[i] + 0.008 * Math.sin(tt * 2 + by * 4);
+      pos.array[i * 3] = base[i * 3] * r; pos.array[i * 3 + 1] = by * r; pos.array[i * 3 + 2] = base[i * 3 + 2] * r;
+    }
+    pos.needsUpdate = true; geo.computeVertexNormals();
+
+    // 表情
+    if (happyT > 0) { happyT -= dt; setExpr('happy'); }
+    else if (meter > 0.7) setExpr('panic');
+    else if (arr.length) setExpr('squish');
+    else {
+      if (tt > nextBlink) { setExpr('blink'); if (tt > nextBlink + 0.13) nextBlink = tt + 2 + Math.random() * 3; }
+      else setExpr('idle');
+    }
+
+    // 旋转：拖动有惯性，闲置时慢慢转回正面并左右摇摆
+    mesh.rotation.y += rotV.y * dt; mesh.rotation.x += rotV.x * dt;
+    rotV.x *= drag ? 0.8 : 0.93; rotV.y *= drag ? 0.8 : 0.93;
+    if (!drag && tt - lastDrag > 1.5 && !arr.length) {
+      const ty = Math.sin(tt * 0.5) * 0.45;
+      const fullY = Math.round((mesh.rotation.y - ty) / (Math.PI * 2)) * Math.PI * 2 + ty;
+      const fullX = Math.round(mesh.rotation.x / (Math.PI * 2)) * Math.PI * 2;
+      mesh.rotation.y += (fullY - mesh.rotation.y) * 0.03;
+      mesh.rotation.x += (fullX - mesh.rotation.x) * 0.03;
+    }
+    const wob = meter > 0.7 ? (meter - 0.7) * 0.05 : 0;
+    mesh.position.set((Math.random() - 0.5) * wob, Math.sin(tt * 1.5) * 0.05, 0);
+  }
+
+  meterFill.style.width = (Math.min(meter, 1) * 100) + '%';
+  meterEl.classList.toggle('hot', meter > 0.7);
+  sh.visible = mesh.visible;
+  sh.scale.setScalar(1 - mesh.position.y * 0.6);
+  shake *= 0.9;
+  camera.position.set((Math.random() - 0.5) * shake * 0.15, (Math.random() - 0.5) * shake * 0.15, camZ);
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+
+</body></html>
